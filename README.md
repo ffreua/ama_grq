@@ -1,4 +1,4 @@
-# AMA(Grq) — Assistente Médico Artificial com Groq + Streamlit (v3: chunking)
+# AMA(Grq) — Assistente Médico Artificial com Groq + Streamlit
 
 App em Streamlit para **gravação/transcrição** (Whisper Large V3 — Groq) e **sumarização estruturada** com modelos Groq **ATIVOS** em 2025-11.
 
@@ -16,7 +16,7 @@ App em Streamlit para **gravação/transcrição** (Whisper Large V3 — Groq) e
 ├─ streamlit_app.py
 ├─ config.py
 ├─ summarizer.py
-├─ transcriber.py    # <- com chunking automático
+├─ transcriber.py 
 ├─ utils.py
 ├─ __init__.py
 ├─ requirements.txt
@@ -35,13 +35,6 @@ export GROQ_API_KEY="gsk_..."
 # Windows PowerShell
 setx GROQ_API_KEY "gsk_..."
 
-## ☁️ Deploy na **Streamlit Community Cloud**
-1. Suba este repo no GitHub.
-2. Em https://share.streamlit.io → **Deploy an app** (arquivo `streamlit_app.py`).
-3. Em **Settings → Secrets**, adicione:
-GROQ_API_KEY = "gsk_XXXXXXXXXXXXXXXX"
-4. Deploy.
-
 ## 🔑 Ordem de leitura da chave no app
 1) `st.secrets["GROQ_API_KEY"]` (Cloud) → 2) `os.environ["GROQ_API_KEY"]` → 3) Input manual na sidebar.
 
@@ -49,4 +42,3 @@ GROQ_API_KEY = "gsk_XXXXXXXXXXXXXXXX"
 - **Transcrição:** `whisper-large-v3` (precisão) ou `whisper-large-v3-turbo` (mais rápido).
 - **Sumarização (chat):** `llama-3.3-70b-versatile` (recomendado), `llama-3.3-70b-specdec`, `mixtral-8x7b-32768`, `llama-3.1-8b-instant`.
 
-> Observação: modelos `llama-3.1-70b-*` foram **descontinuados** pela Groq. Use `llama-3.3-70b-*`.
